@@ -1,0 +1,53 @@
+import sys
+
+def convert_dob_format(dob):
+    res = ""
+    
+    # Constraint i: length must be exactly 10
+    if dob is None or len(dob) != 10:
+        return "Invalid Date"
+    
+    # Check slashes at correct positions (DD/MM/YYYY)
+    if dob[2] != '/' or dob[5] != '/':
+        return "Invalid Date"
+    
+    # Extract DD, MM, YYYY parts
+    dd_str   = dob[0:2]
+    mm_str   = dob[3:5]
+    yyyy_str = dob[6:10]
+    
+    # All parts must be numeric
+    if not (dd_str.isdigit() and mm_str.isdigit() and yyyy_str.isdigit()):
+        return "Invalid Date"
+    
+    dd   = int(dd_str)
+    mm   = int(mm_str)
+    yyyy = int(yyyy_str)
+    
+    # Constraint iv: year between 1000 and 9999
+    if yyyy < 1000 or yyyy > 9999:
+        return "Invalid Date"
+    
+    # Constraint iii: month between 01 and 12
+    if mm < 1 or mm > 12:
+        return "Invalid Date"
+    
+    # Days in each month (index 0 = Jan, 1 = Feb, ...)
+    days_in_month = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    
+    # Constraint v: update Feb days for leap year
+    if (yyyy % 4 == 0 and yyyy % 100 != 0) or (yyyy % 400 == 0):
+        days_in_month[1] = 29
+    
+    # Constraint ii: day must be valid for the given month
+    if dd < 1 or dd > days_in_month[mm - 1]:
+        return "Invalid Date"
+    
+    # Valid date → return DDMMYY
+    yy_str = yyyy_str[2:4]
+    res = dd_str + mm_str + yy_str
+    
+    return res
+
+dob = input()
+print(convert_dob_format(dob))
